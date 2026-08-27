@@ -1,0 +1,72 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+/*READ ME!
+Keep in mind that this code is implemented by claude(Anthropic) : reviewed by me(Sno47) since it's a simple implementation for educational purposes
+*/
+
+// Struct to hold data for one subject
+struct Subject {
+    string name;
+    double creditHours;
+    double gradePoint;   // e.g. 4.0, 3.7, 3.3 ... (on a 4.0 scale)
+};
+
+int main() {
+    vector<Subject> subjects;   // dynamic "slots" for subjects
+    int numSubjects;
+
+    cout << "=== CGPA Calculator ===" << endl;
+    cout << "How many subjects do you want to enter? ";
+    cin >> numSubjects;
+
+    // Loop to create a slot for each subject and fill it with user input
+    for (int i = 0; i < numSubjects; i++) {
+        Subject temp;
+
+        cout << "\n--- Subject " << (i + 1) << " ---" << endl;
+
+        cout << "Enter subject name: ";
+        cin.ignore();              // clears leftover newline from previous input
+        getline(cin, temp.name);   // allows names with spaces, e.g. "Data Structures"
+
+        cout << "Enter credit hours for " << temp.name << ": ";
+        cin >> temp.creditHours;
+
+        cout << "Enter grade point for " << temp.name << " (e.g. 4.0, 3.7, 3.0): ";
+        cin >> temp.gradePoint;
+
+        subjects.push_back(temp);   // add this subject's slot to the list
+    }
+
+    // Calculate CGPA = sum(gradePoint * creditHours) / sum(creditHours)
+    double totalPoints = 0.0;
+    double totalCredits = 0.0;
+
+    for (const auto& subj : subjects) {
+        totalPoints += subj.gradePoint * subj.creditHours;
+        totalCredits += subj.creditHours;
+    }
+
+    double cgpa = (totalCredits > 0) ? (totalPoints / totalCredits) : 0.0;
+
+    // Display summary
+    cout << "\n=== Summary ===" << endl;
+    cout << left << setw(20) << "Subject"
+         << setw(15) << "Credit Hours"
+         << setw(12) << "Grade Point" << endl;
+
+    for (const auto& subj : subjects) {
+        cout << left << setw(20) << subj.name
+             << setw(15) << subj.creditHours
+             << setw(12) << subj.gradePoint << endl;
+    }
+
+    cout << fixed << setprecision(2);
+    cout << "\nYour CGPA is: " << cgpa << endl;
+
+    return 0;
+}
