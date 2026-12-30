@@ -5,7 +5,7 @@
 
 using namespace std;
 /*READ ME!
-Keep in mind that this code is implemented by claude(Anthropic) : reviewed by me(Sno47) since it's a simple implementation for educational purposes
+Keep in mind that this code is implemented by claude(Anthropic) : reviewed by me(NotSynix) since it's a simple implementation for educational purposes
 */
 
 // Struct to hold data for one subject
